@@ -9,7 +9,8 @@
 - [실행한 답안 노트북](과제4_202212305_김태윤.ipynb): 문제 1~6 및 심화 구현과 실제 실행 결과
 - [rl_log.csv](rl_log.csv): PPO 학습 로그 15행
 - [rl_result.json](rl_result.json): 학번·레벨 표·학습 전후 점수·스텝 수
-- [my_policy_rl.onnx](my_policy_rl.onnx): 선택 제출용 정책 모델
+- [my_policy_rl.onnx](my_policy_rl.onnx): 과제 4 선택 제출용 정책 모델 (7,680스텝)
+- [ppo_best.onnx](ppo_best.onnx): 10주차 실습(`Week10_demo.ipynb`, 15,872스텝) 최고 정책 모델 — 14주차 정책 개선 기준선으로 연계
 - [bc_coef_comparison.csv](bc_coef_comparison.csv), [bc_coef_baseline.json](bc_coef_baseline.json): 심화 비교와 시작 정책 기준점
 
 문제 1~6의 채점 셀은 원본 그대로 유지했으며 모두 `통과!`를 확인했습니다.

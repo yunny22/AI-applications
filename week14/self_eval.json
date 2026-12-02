@@ -1,0 +1,34 @@
+{
+  "version": "v4_ppo_speed",
+  "base_version": "v_start (week10/ppo_best.onnx)",
+  "policy": "week14/my_policy_best.onnx",
+  "seeds": "0/1/2",
+  "episodes": 2,
+  "check": {
+    "input_name": true,
+    "input_shape": true,
+    "input_dtype": true,
+    "output_name": true,
+    "batch_ok": true,
+    "finite": true,
+    "range_ok": true,
+    "latency_ok": true,
+    "PASS": true,
+    "size_kb": 988,
+    "latency_p99_ms": 0.285
+  },
+  "levels": {
+    "L1": 89.6,
+    "L2": 83.8,
+    "L3": 87.9,
+    "L4": 83.8,
+    "L5": 49.6
+  },
+  "baseline_levels": {
+    "L1": 89.6,
+    "L2": 83.9,
+    "L3": 88.1,
+    "L4": 76.5,
+    "L5": 29.6
+  }
+}

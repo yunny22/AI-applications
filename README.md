@@ -7,12 +7,26 @@
 | 주차 | 내용 | 자료 |
 |---|---|---|
 | 3주차 | 합성 트랙과 E2E 자율주행 | [실습 노트북](week03/Week03_demo.ipynb) |
-| 7주차 | DAgger와 여러 시드에서의 정책 선택 | [정리 및 결과](week07/README.md) |
+| 5주차 | 데이터 정제·조향 분포 균형화·증강 (`my_dataset_v1`) | [과제2 노트북](week05/과제2_202212305_김태윤.ipynb) |
+| 6주차 | 사전학습 모델 미세조정·ONNX 배포 (`my_policy_v1`) | [과제3 노트북](week06/과제3_202212305_김태윤.ipynb) |
+| 7주차 | DAgger와 여러 시드에서의 정책 선택 (`my_policy_v2`) | [정리 및 결과](week07/README.md) |
 | 8주차 | 모듈형·E2E 비교, 멀티태스크, 시간 정보, CIL | [비교 리포트](week08/README.md) |
-| 10주차 | 강화학습과 BC→RL 미세조정 | [정리 및 결과](week10/README.md) |
-| 11주차 | 도메인 랜덤화, 백본 전이, 세그 보조 학습 | [정리 및 결과](week11/README.md) |
-| **12주차** | **어텐션, 언어 조건부 E2E, 월드모델, VLA, 자가 평가** | **[개념 설명 및 실습 결과](week12/README.md)** |
+| 10주차 | 강화학습과 BC→RL 미세조정 (`ppo_best`, `my_policy_rl`) | [정리 및 결과](week10/README.md) |
+| 11주차 | 도메인 랜덤화, 백본 전이, 세그 보조 학습 (`my_policy_v3`) | [정리 및 결과](week11/README.md) |
+| 12주차 | 어텐션, 언어 조건부 E2E, 월드모델, VLA, 자가 평가 | [개념 설명 및 실습 결과](week12/README.md) |
 | 13주차 | 추론 지연, INT8 양자화, OOD 감지, 안전 래퍼, 배포 점검 | [정리 및 결과](week13/README.md) |
+| **14주차** | **개인별 정책 개선 — 진단 · 실험 기록 · 재현성 (`my_policy_best`)** | **[정리 및 개선 곡선](week14/README.md)** |
+
+## 14주차 최종 정책 실행 순서 및 확정 레벨 표
+
+1. `tinytrack.py`(0.3.1+)가 있는 실습 폴더에서 [`week14/improve.ipynb`](week14/improve.ipynb)를 맨 위부터 실행합니다.
+2. 실험 기록과 개선 곡선은 [`week14/experiments.csv`](week14/experiments.csv), [`week14/improvement_curve.png`](week14/improvement_curve.png), [`week14/self_eval.json`](week14/self_eval.json)에서 확인합니다.
+3. 최종 정책 파일은 [`week14/my_policy_best.onnx`](week14/my_policy_best.onnx) (`check_deploy` PASS, 988 KB, p99 < 1 ms)입니다.
+
+| version | change | L1 | L2 | L3 | L4 | L5 | seeds | episodes | note |
+|---|---|---:|---:|---:|---:|---:|---|---:|---|
+| `v_start` | (확정 재평가) `week10/ppo_best.onnx` | 89.6 | 83.9 | 88.1 | 76.5 | 29.6 | 0/1/2 | 2 | 확정(기준선) |
+| **`v4_ppo_speed`** | **(확정 재평가) +PPO 미세조정 (외란1.2x·속도1.0~1.4x, 16k)** | **89.6** | **83.8** | **87.9** | **83.8** | **49.6** | **0/1/2** | **2** | **확정** |
 
 ## 3주차 실습: 합성 트랙으로 End-to-End 자율주행 체험
 

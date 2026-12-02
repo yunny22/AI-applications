@@ -1,0 +1,9 @@
+version,date,change,base_version,data,train,L1,L2,L3,L4,L5,latency_ms,seeds,episodes,onnx,note
+v_start,12/02,(시작) week10/ppo_best.onnx,-,-,-,90.2,82.9,87.7,63.0,39.6,0.27,0,1,week10/ppo_best.onnx,기준선 (전주차 최고 성능)
+v1_speed_bc,12/02,+속도 랜덤화(1.0~1.3x) 수집 1.35k + BC 3ep,v_start,2727,BC 3ep lr=1e-4,89.5,82.5,86.7,37.6,27.6,0.274,0,1,outputs/week14/v1_speed_bc.onnx,폐기: RL 복구가 BC로 덮임 (L4 -25.4)
+v2_speed_dr_bc,12/02,+속도(1.0~1.3x)·스타일/저조도 DR 4.0k + BC 4ep,v_start,4814,BC 4ep lr=1e-4,89.3,64.2,87.8,32.4,25.9,0.27,0,1,outputs/week14/v2_speed_dr_bc.onnx,"폐기: L3 유지, L2·L4 하락 (BC 덮어쓰기)"
+v3_dagger_l4,12/02,+고속(1.15~1.3x)·외란1.2x DAgger 2회전,v_start,6734,DAgger 2rd x 3ep,89.1,64.2,87.3,26.8,25.5,0.272,0,1,outputs/week14/v3_dagger_l4.onnx,폐기: RL 정책 위 DAgger BC 한계
+v4_ppo_speed,12/02,"+PPO 미세조정 (외란1.2x·속도1.0~1.4x, 16k)",v_start,16k steps,PPO bc=0.4,90.1,82.9,87.5,88.0,33.2,0.27,0,1,week14/my_policy_best.onnx,"채택 후보: L4 +25.0, L1 -0.1"
+v5_ppo_speed_int8,12/02,"+INT8 정적 양자화 (랜덤화 캘리브레이션, 262KB)",v4_ppo_speed,60 calib,QDQ INT8,90.1,82.8,87.5,39.9,28.0,0.185,0,1,outputs/week14/v5_ppo_speed_int8.onnx,"폐기: L1~L3 유지, 고속 L4 급락"
+v_start,12/02,(확정 재평가) week10/ppo_best.onnx,-,-,-,89.6,83.9,88.1,76.5,29.6,0.27,0/1/2,2,week10/ppo_best.onnx,확정(기준선)
+v4_ppo_speed,12/02,"(확정 재평가) +PPO 미세조정 (외란1.2x·속도1.0~1.4x, 16k)",v_start,16k steps,PPO bc=0.4,89.6,83.8,87.9,83.8,49.6,0.27,0/1/2,2,week14/my_policy_best.onnx,확정
